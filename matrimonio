@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martín &amp; Soledad — Nuestra Boda · 16.01.2027</title>
+  <meta name="description" content="Con el corazón lleno de ilusión, te invitamos a celebrar el matrimonio de Martín Zavaleta y Soledad Arapa el 16 de enero de 2027 en Lurín." />
+
+  <!-- Vista previa al compartir por WhatsApp / redes -->
+  <meta property="og:title" content="¡Nos Casamos! Martín & Soledad" />
+  <meta property="og:description" content="16 de enero de 2027 · 11:30 AM · Lurín, Lima" />
+  <meta property="og:image" content="foto.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografías editoriales de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PALETA & VARIABLES — Inspirada en la foto del jardín y el vestido
+    ============================================================ */
+    :root {
+      --ivory: #FAF6F0;
+      --cream: #F3ECE1;
+      --paper: #FFFDF9;
+      --ruby: #7E1D2B;
+      --ruby-light: #A2293B;
+      --ruby-soft: rgba(126, 29, 43, 0.08);
+      --gold: #C6A15B;
+      --gold-light: #E2C88D;
+      --gold-dark: #9B7A3B;
+      --olive: #4A5942;
+      --ink: #2B2420;
+      --muted: #6E6259;
+      --line: rgba(198, 161, 91, 0.38);
+      --shadow-soft: 0 20px 55px rgba(43, 36, 32, 0.09);
+      --shadow-card: 0 12px 35px rgba(43, 36, 32, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(226, 200, 141, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 35%, rgba(162, 41, 59, 0.06), transparent 38%),
+        radial-gradient(circle at 20% 80%, rgba(74, 89, 66, 0.07), transparent 40%),
+        linear-gradient(180deg, #FAF6F0 0%, #F4EDE2 50%, #FAF6F0 100%);
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* Textura sutil de papel algodón */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ocultar cursor nativo solo en computadoras */
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, input, select, textarea, label {
+        cursor: none !important;
+      }
+    }
+
+    /* ============================================================
+       CANVAS DE EFECTOS (Pétalos, destellos y estela del cursor)
+    ============================================================ */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Cursor personalizado */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 120;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.25s ease, width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cursor-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ruby);
+      box-shadow: 0 0 12px rgba(198, 161, 91, 0.9);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(226, 200, 141, 0.08);
+    }
+
+    .cursor-ring.hovering {
+      width: 54px;
+      height: 54px;
+      border-color: var(--ruby-light);
+      background: rgba(162, 41, 59, 0.09);
+    }
+
+    .cursor-ring.clicking {
+      width: 24px;
+      height: 24px;
+      border-color: var(--ruby);
+      background: rgba(198, 161, 91, 0.22);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+
+    /* ============================================================
+       PANTALLA DE APERTURA — SOBRE CON SELLO DE LACRE
+    ============================================================ */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain {
+      position: absolute;
+      top: 0;
+      width: 50.5%;
+      height: 100%;
+      background:
+        radial-gradient(circle at center, rgba(255, 253, 249, 0.92), rgba(239, 229, 214, 0.98)),
+        var(--cream);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 80px rgba(155, 122, 59, 0.12);
+    }
+
+    .curtain.left {
+      left: 0;
+      border-right: 1px solid rgba(198, 161, 91, 0.45);
+    }
+
+    .curtain.right {
+      right: 0;
+      border-left: 1px solid rgba(198, 161, 91, 0.45);
+    }
+
+    #envelope-overlay.opened .curtain.left {
+      transform: translateX(-100%);
+    }
+
+    #envelope-overlay.opened .curtain.right {
+      transform: translateX(100%);
+    }
+
+    .envelope-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 90%;
+      transition: transform 0.8s ease, opacity 0.6s ease;
+    }
+
+    #envelope-overlay.opened .envelope-card {
+      transform: scale(0.9) translateY(-18px);
+      opacity: 0;
+    }
+
+    .envelope-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .envelope-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 9vw, 4.2rem);
+      color: var(--ruby);
+      line-height: 1.05;
+      margin-bottom: 0.35rem;
+      text-shadow: 0 2px 10px rgba(126, 29, 43, 0.12);
+    }
+
+    .envelope-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      margin-bottom: 2.1rem;
+    }
+
+    /* Botón de sello de lacre */
+    .wax-seal-btn {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 1.4rem;
+      border-radius: 50%;
+      border: none;
+      background:
+        radial-gradient(circle at 32% 28%, #C43D4F 0%, #8E1F30 48%, #5D121E 100%);
+      box-shadow:
+        0 14px 28px rgba(93, 18, 30, 0.38),
+        inset 0 3px 8px rgba(255, 210, 210, 0.35),
+        inset 0 -5px 12px rgba(40, 6, 12, 0.55),
+        0 0 0 6px rgba(198, 161, 91, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(226, 200, 141, 0.65);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .wax-seal-btn span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 18px 34px rgba(93, 18, 30, 0.44),
+        inset 0 3px 10px rgba(255, 210, 210, 0.45),
+        0 0 0 10px rgba(198, 161, 91, 0.4);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 14px 28px rgba(93, 18, 30, 0.38), inset 0 3px 8px rgba(255, 210, 210, 0.35), 0 0 0 6px rgba(198, 161, 91, 0.35); }
+      50% { box-shadow: 0 18px 36px rgba(93, 18, 30, 0.46), inset 0 3px 8px rgba(255, 210, 210, 0.4), 0 0 0 13px rgba(198, 161, 91, 0.12); }
+    }
+
+    .envelope-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .envelope-sound-note {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       CONTROLES FLOTANTES DE AUDIO (Música & Sonidos del cursor)
+    ============================================================ */
+    .audio-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(43, 36, 32, 0.14);
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .audio-btn.active {
+      background: var(--ruby);
+      color: var(--ivory);
+    }
+
+    .audio-btn:hover:not(.active) {
+      background: rgba(198, 161, 91, 0.2);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      height: 4px;
+    }
+
+    .audio-btn.active .eq-bars i:nth-child(1) { animation: eq 0.8s ease-in-out infinite; }
+    .audio-btn.active .eq-bars i:nth-child(2) { animation: eq 0.8s ease-in-out 0.2s infinite; }
+    .audio-btn.active .eq-bars i:nth-child(3) { animation: eq 0.8s ease-in-out 0.4s infinite; }
+
+    @keyframes eq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* ============================================================
+       CONTENEDOR PRINCIPAL & ANIMACIONES AL HACER SCROLL
+    ============================================================ */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 6rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Separador floral dorado */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.4rem auto 1.8rem;
+      max-width: 300px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .divider svg {
+      width: 22px;
+      height: 22px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      text-align: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-weight: 400;
+      color: var(--ruby);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* ============================================================
+       HERO & RETRATO PRINCIPAL
+    ============================================================ */
+    .hero {
+      text-align: center;
+      padding: 3.4rem 1.8rem 3.2rem;
+      margin-top: 1.2rem;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.94), rgba(248, 242, 233, 0.9));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(198, 161, 91, 0.25);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .hero-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      color: var(--gold);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero-corner.tl { top: 6px; left: 6px; }
+    .hero-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .hero-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .hero-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    .hero-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.6rem, 11vw, 5.8rem);
+      color: var(--ruby);
+      line-height: 1.02;
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+      text-shadow: 0 3px 14px rgba(126, 29, 43, 0.1);
+    }
+
+    .hero-names .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.56em;
+      color: var(--gold);
+      margin: 0 0.22em;
+      vertical-align: middle;
+    }
+
+    .hero-fullnames {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+    }
+
+    /* Marco de arco inspirado en el jardín de la foto */
+    .portrait-wrap {
+      position: relative;
+      width: min(370px, 88%);
+      margin: 0 auto 2.3rem;
+      padding: 11px;
+      border-radius: 210px 210px 22px 22px;
+      background: linear-gradient(150deg, var(--gold-light), var(--gold), var(--gold-dark));
+      box-shadow: 0 22px 48px rgba(43, 36, 32, 0.22);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .portrait-wrap:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 56px rgba(126, 29, 43, 0.2);
+    }
+
+    .portrait-inner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 200px 200px 14px 14px;
+      aspect-ratio: 3 / 4;
+      background: #EDE5D9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 1.2s ease;
+    }
+
+    .portrait-wrap:hover .portrait-inner img {
+      transform: scale(1.035);
+    }
+
+    /* Respaldo elegante si todavía no suben foto.jpg */
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .photo-fallback strong {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--ruby);
+      margin-bottom: 0.5rem;
+    }
+
+    .photo-fallback p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      line-height: 1.6;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem 1.35rem;
+      padding: 0.95rem 2rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .date-badge strong {
+      color: var(--ruby);
+      font-weight: 600;
+    }
+
+    .date-dot {
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .hero-place {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       CUENTA REGRESIVA
+    ============================================================ */
+    .countdown-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 2.6rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      max-width: 620px;
+      margin: 1.6rem auto 0;
+    }
+
+    .time-unit {
+      position: relative;
+      padding: 1.2rem 0.6rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FAF6F0, #F2E9DB);
+      border: 1px solid rgba(198, 161, 91, 0.3);
+    }
+
+    .time-value {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-weight: 600;
+      color: var(--ruby);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .time-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-done {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--ruby);
+      margin-top: 1rem;
+    }
+
+    /* ============================================================
+       NUESTRA HISTORIA & MENSAJE DE AMOR
+    ============================================================ */
+    .story-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 3.2rem 2.4rem;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(198, 161, 91, 0.22);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      line-height: 0.5;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .story-text {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(1.22rem, 2.5vw, 1.44rem);
+      line-height: 1.82;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .story-text p + p {
+      margin-top: 1.25rem;
+    }
+
+    .story-text p:first-child::first-letter {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      color: var(--ruby);
+      float: left;
+      line-height: 0.72;
+      padding-right: 0.14em;
+      padding-top: 0.08em;
+      font-style: normal;
+    }
+
+    .story-signature {
+      margin-top: 2rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--ruby);
+    }
+
+    /* Mini línea de tiempo */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      max-width: 650px;
+      margin: 2.4rem auto 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .milestone {
+      padding: 1.2rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(243, 236, 225, 0.75);
+      border: 1px solid rgba(198, 161, 91, 0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .milestone:hover {
+      transform: translateY(-3px);
+      border-color: var(--ruby-light);
+    }
+
+    .milestone-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ruby);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .milestone-title {
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .milestone-place {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       LUGAR & DETALLES (CEREMONIA Y RECEPCIÓN)
+    ============================================================ */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.6rem;
+      margin-top: 2rem;
+    }
+
+    .event-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 2.4rem 1.8rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px rgba(43, 36, 32, 0.12);
+    }
+
+    .event-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--ruby-soft);
+      border: 1px solid rgba(198, 161, 91, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ruby);
+      margin-bottom: 1.2rem;
+    }
+
+    .event-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.45rem;
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--ruby);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .event-detail {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .event-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 1.6rem;
+      flex: 1;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ruby-light), var(--ruby));
+      color: var(--ivory);
+      box-shadow: 0 8px 20px rgba(126, 29, 43, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 26px rgba(126, 29, 43, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ruby);
+      border-color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(198, 161, 91, 0.14);
+    }
+
+    .calendar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 1.9rem;
+    }
+
+    /* ============================================================
+       MOMENTO INTERACTIVO — LLUVIA DE BUENOS DESEOS
+    ============================================================ */
+    .wish-box {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(126, 29, 43, 0.95), rgba(88, 17, 29, 0.98));
+      color: var(--ivory);
+      border-radius: 26px;
+      padding: 3rem 1.8rem;
+      box-shadow: 0 22px 48px rgba(88, 17, 29, 0.28);
+      border: 1px solid rgba(226, 200, 141, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wish-box::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(226, 200, 141, 0.25);
+      pointer-events: none;
+    }
+
+    .wish-box .section-eyebrow { color: var(--gold-light); }
+    .wish-box .section-title { color: #FFF8EC; margin-bottom: 0.6rem; }
+
+    .wish-subtitle {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: rgba(255, 248, 236, 0.88);
+      max-width: 520px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #EAD39F, #C6A15B);
+      color: #2B2014;
+      font-weight: 600;
+      padding: 0.95rem 2rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 14px 30px rgba(226, 200, 141, 0.35);
+    }
+
+    .wish-count {
+      margin-top: 1.1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ============================================================
+       RSVP — CONFIRMACIÓN POR WHATSAPP
+    ============================================================ */
+    .rsvp-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 2.8rem 2rem;
+      box-shadow: var(--shadow-soft);
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .rsvp-form {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.67rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 161, 91, 0.5);
+      background: #FCF9F4;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--ruby);
+      box-shadow: 0 0 0 3px rgba(126, 29, 43, 0.1);
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .rsvp-note {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+    }
+
+    .footer-mono {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      color: var(--ruby);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-text {
+      font-size: 1.12rem;
+      font-style: italic;
+    }
+
+    /* Toast de notificación */
+    .toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 130;
+      padding: 0.75rem 1.45rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE MÓVIL
+    ============================================================ */
+    @media (max-width: 720px) {
+      .hero { padding: 2.8rem 1.2rem 2.5rem; }
+      .story-card { padding: 2.5rem 1.4rem; }
+      .events-grid,
+      .timeline,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .audio-dock {
+        bottom: 12px;
+        right: 50%;
+        transform: translateX(50%);
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Canvas para pétalos flotantes, estela dorada del cursor y estallidos -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Cursor personalizado -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Notificación temporal -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================================
+       PANTALLA DE BIENVENIDA — SOBRE CON SELLO DE LACRE
+  ============================================================ -->
+  <div id="envelope-overlay" aria-label="Abrir invitación de boda">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="envelope-card">
+      <p class="envelope-eyebrow">Invitación de Matrimonio</p>
+      <h2 class="envelope-names">Martín &amp; Soledad</h2>
+      <p class="envelope-date">16 · ENERO · 2027</p>
+
+      <button class="wax-seal-btn interactive" id="openBtn" aria-label="Tocar el sello para abrir la invitación">
+        <span>M&amp;S</span>
+      </button>
+
+      <p class="envelope-hint">Toca el sello para abrir</p>
+      <p class="envelope-sound-note">♪ Activa música y efectos mágicos</p>
+    </div>
+  </div>
+
+  <!-- Controles flotantes de música y efectos -->
+  <div class="audio-dock">
+    <button class="audio-btn interactive" id="musicToggle" title="Activar o pausar música de boda">
+      <span class="eq-bars"><i></i><i></i><i></i></span>
+      <span id="musicLabel">Música</span>
+    </button>
+    <button class="audio-btn active interactive" id="sfxToggle" title="Activar o silenciar sonidos del cursor">
+      <span>♪</span>
+      <span id="sfxLabel">Efectos</span>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       CONTENIDO PRINCIPAL
+  ============================================================ -->
+  <main>
+
+    <!-- 1. PORTADA / HERO -->
+    <section class="hero">
+      <!-- Adornos de esquina en SVG -->
+      <svg class="hero-corner tl" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 88 C12 40, 40 12, 88 12" />
+        <path d="M12 65 C22 36, 36 22, 65 12" opacity="0.6" />
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+        <circle cx="88" cy="12" r="2.2" fill="currentColor" />
+        <circle cx="12" cy="88" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="hero-corner tr" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 88 C12 40, 40 12, 88 12" /><path d="M12 65 C22 36, 36 22, 65 12" opacity="0.6" />
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+      </svg>
+      <svg class="hero-corner bl" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 88 C12 40, 40 12, 88 12" /><path d="M12 65 C22 36, 36 22, 65 12" opacity="0.6" />
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+      </svg>
+      <svg class="hero-corner br" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M12 88 C12 40, 40 12, 88 12" /><path d="M12 65 C22 36, 36 22, 65 12" opacity="0.6" />
+        <circle cx="12" cy="12" r="4" fill="currentColor" />
+      </svg>
+
+      <p class="hero-kicker">¡Nos Casamos!</p>
+      <h1 class="hero-names">Martín <span class="amp">&amp;</span> Soledad</h1>
+      <p class="hero-fullnames">Martín Zavaleta · Soledad Arapa</p>
+
+      <div class="portrait-wrap interactive">
+        <div class="portrait-inner">
+          <img
+            src="foto.jpg"
+            alt="Martín Zavaleta y Soledad Arapa"
+            id="couplePhoto"
+            onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';"
+          />
+          <div class="photo-fallback" id="photoFallback">
+            <strong>M &amp; S</strong>
+            <p>Sube tu foto con el nombre <b>foto.jpg</b> en la misma carpeta que este archivo <b>index.html</b> en GitHub.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="date-badge">
+        <span>Sábado</span>
+        <span class="date-dot">✦</span>
+        <strong>16 de enero de 2027</strong>
+        <span class="date-dot">✦</span>
+        <span>11:30 AM</span>
+      </div>
+      <p class="hero-place">Lurín, Lima · Perú</p>
+    </section>
+
+    <!-- 2. CUENTA REGRESIVA -->
+    <section class="reveal">
+      <div class="countdown-box">
+        <p class="section-eyebrow">Falta muy poco</p>
+        <h2 class="section-title">Cuenta Regresiva</h2>
+        <div class="divider">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="time-unit">
+            <span class="time-value" id="cdDays">00</span>
+            <span class="time-label">Días</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="cdHours">00</span>
+            <span class="time-label">Horas</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="cdMins">00</span>
+            <span class="time-label">Minutos</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="cdSecs">00</span>
+            <span class="time-label">Segundos</span>
+          </div>
+        </div>
+        <div class="countdown-done" id="countdownDone" style="display:none;">
+          ¡Llegó nuestro gran día! 💕
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NUESTRA HISTORIA & MENSAJE -->
+    <section class="reveal">
+      <div class="story-card">
+        <p class="section-eyebrow">Nuestra Historia</p>
+        <h2 class="section-title">Un Encuentro para Siempre</h2>
+        <div class="divider">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9L21 11.3l-6.6 2.4L12 20.6l-2.4-6.9L3 11.3l6.6-2.4L12 2z"/></svg>
+        </div>
+
+        <span class="quote-mark">“</span>
+        <div class="story-text">
+          <p>Hay encuentros que parecen simples casualidades, pero terminan convirtiéndose en el regalo más hermoso de la vida. Así fue aquel 4 de junio de 2023, en Puerto Maldonado, cuando nuestros ojos y caminos se encontraron sin imaginar que, desde ese instante, comenzaríamos a escribir nuestra propia historia de amor.</p>
+          <p>Hemos vivido alegrías, desafíos y pruebas, pero nuestro amor siempre encontró motivos para permanecer.</p>
+          <p>Hoy, con el corazón lleno de ilusión, decidimos unir nuestras vidas y convertir aquel encuentro en un para siempre.</p>
+          <p>Porque entre tantas personas y tantos caminos, la vida nos hizo coincidir y el amor nos hizo elegirnos.</p>
+        </div>
+
+        <p class="story-signature">Martín &amp; Soledad</p>
+
+        <div class="timeline">
+          <div class="milestone interactive">
+            <p class="milestone-date">4 de junio de 2023</p>
+            <p class="milestone-title">Donde todo comenzó</p>
+            <p class="milestone-place">Puerto Maldonado</p>
+          </div>
+          <div class="milestone interactive">
+            <p class="milestone-date">16 de enero de 2027</p>
+            <p class="milestone-title">El Sí para siempre</p>
+            <p class="milestone-place">Lurín, Lima</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LUGAR Y HORARIOS -->
+    <section class="reveal">
+      <p class="section-eyebrow">Acompáñanos</p>
+      <h2 class="section-title">Cuándo y Dónde</h2>
+      <div class="divider">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+
+      <div class="events-grid">
+        <!-- Ceremonia Civil -->
+        <article class="event-card interactive">
+          <div class="event-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="9" cy="14" r="5" />
+              <circle cx="15" cy="14" r="5" />
+              <path d="M12 5l1.2-2L14.4 5 12 7 9.6 5l1.2-2z" />
+            </svg>
+          </div>
+          <p class="event-tag">Ceremonia Civil</p>
+          <h3 class="event-title">Matrimonio</h3>
+          <p class="event-detail">Oficina de Registro Civil de Lurín</p>
+          <p class="event-sub">Sábado 16 de enero de 2027 · 11:30 AM</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary interactive" href="https://maps.app.goo.gl/kFX93vdF5VNifxm5A?g_st=iw" target="_blank" rel="noopener noreferrer">
+              Ver mapa
+            </a>
+            <button class="btn btn-outline interactive" type="button" onclick="copyText('Oficina de Registro Civil de Lurín', 'Dirección de la ceremonia copiada')">
+              Copiar lugar
+            </button>
+          </div>
+        </article>
+
+        <!-- Recepción -->
+        <article class="event-card interactive">
+          <div class="event-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M8 22h8M12 15v7M6 3h12l-1 6a5 5 0 0 1-10 0L6 3z" />
+              <path d="M6 8h12" opacity="0.5" />
+            </svg>
+          </div>
+          <p class="event-tag">Celebración</p>
+          <h3 class="event-title">Recepción</h3>
+          <p class="event-detail">Estancia de Lurín</p>
+          <p class="event-sub">Mz ÑH Lote 8, Lurín</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary interactive" href="https://maps.app.goo.gl/kFX93vdF5VNifxm5A?g_st=iw" target="_blank" rel="noopener noreferrer">
+              Abrir en Maps
+            </a>
+            <button class="btn btn-outline interactive" type="button" onclick="copyText('Estancia de Lurín Mz ÑH lote 8', 'Dirección de la recepción copiada')">
+              Copiar dirección
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="calendar-actions">
+        <a class="btn btn-outline interactive" target="_blank" rel="noopener noreferrer"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Mart%C3%ADn+y+Soledad&dates=20270116T163000Z/20270116T223000Z&details=Matrimonio+civil+en+la+Oficina+de+Registro+Civil+de+Lur%C3%ADn+(11%3A30+AM).+Recepci%C3%B3n%3A+Estancia+de+Lur%C3%ADn+Mz+%C3%91H+lote+8.&location=https://maps.app.goo.gl/kFX93vdF5VNifxm5A?g_st=iw">
+          + Google Calendar
+        </a>
+        <button class="btn btn-outline interactive" type="button" id="downloadIcsBtn">
+          ↓ Guardar en Calendario (.ics)
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. MOMENTO INTERACTIVO — LLUVIA DE PÉTALOS -->
+    <section class="reveal">
+      <div class="wish-box">
+        <p class="section-eyebrow">Celebra con nosotros</p>
+        <h2 class="section-title">Envía una Lluvia de Amor</h2>
+        <p class="wish-subtitle">Toca el botón para lanzar pétalos, corazones y buenos deseos para nuestra nueva vida juntos.</p>
+        <button class="btn btn-gold interactive" type="button" id="wishBtn">
+          ♥ Enviar Buenos Deseos
+        </button>
+        <p class="wish-count" id="wishCountText">¡Toca para celebrar!</p>
+      </div>
+    </section>
+
+    <!-- 6. CONFIRMACIÓN DE ASISTENCIA (RSVP POR WHATSAPP) -->
+    <section class="reveal">
+      <div class="rsvp-card">
+        <p class="section-eyebrow">Tu presencia es nuestro mejor regalo</p>
+        <h2 class="section-title">Confirma tu Asistencia</h2>
+        <p class="rsvp-note">Déjanos un mensaje y confírmanos tu asistencia directamente por WhatsApp.</p>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="guestName">Tu nombre y apellido</label>
+              <input id="guestName" type="text" placeholder="Ej. Carlos Mendoza" required />
+            </div>
+            <div class="field">
+              <label for="guestAttendance">¿Nos acompañas?</label>
+              <select id="guestAttendance">
+                <option value="Sí, ¡ahí estaré con mucha alegría!">Sí, ¡ahí estaré!</option>
+                <option value="Con pena, no podré asistir, pero les deseo toda la felicidad.">No podré asistir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="guestMessage">Un mensaje o bendición para los novios (opcional)</label>
+            <textarea id="guestMessage" placeholder="¡Muchas felicidades en esta nueva etapa!"></textarea>
+          </div>
+
+          <div style="text-align:center; margin-top:0.6rem;">
+            <button type="submit" class="btn btn-primary interactive" style="padding:0.95rem 2.2rem;">
+              Confirmar por WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="footer-mono">M &amp; S</p>
+    <p class="footer-date">16 · 01 · 2027</p>
+    <p class="footer-text">Con amor, Martín Zavaleta &amp; Soledad Arapa</p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT: AUDIO WEB API + CURSOR MÁGICO + PÉTALOS + LÓGICA
+  ============================================================ -->
+  <script>
+    /* ==========================================================
+       CONFIGURACIÓN FÁCIL — Cambia aquí tu número de WhatsApp
+       (Formato Perú: 51 + tu número de 9 dígitos, sin "+" ni espacios)
+       Si lo dejas vacío "", abrirá WhatsApp para elegir el contacto.
+    ========================================================== */
+    const WHATSAPP_NUMBER = ""; // Ejemplo: "51987654321"
+
+    /* ==========================================================
+       1. MOTOR DE AUDIO ROMÁNTICO (Web Audio API — Sin MP3 externos)
+    ========================================================== */
+    const WeddingAudio = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let delayNode = null;
+      let musicTimer = null;
+      let musicPlaying = false;
+      let sfxEnabled = true;
+      let lastChimeAt = 0;
+      let chordIndex = 0;
+      let noteStep = 0;
+
+      // Acordes románticos cálidos (Fmaj7 - Dm7 - Bbmaj7 - C7)
+      const melodyPattern = [
+        [174.61, 261.63, 329.63, 440.00, 523.25, 440.00], // Fmaj7
+        [146.83, 220.00, 261.63, 349.23, 392.00, 349.23], // Dm7
+        [116.54, 174.61, 220.00, 293.66, 349.23, 293.66], // Bbmaj7
+        [130.81, 196.00, 233.08, 329.63, 392.00, 329.63]  // C7
+      ];
+
+      // Escala pentatónica de Fa Mayor para sonidos del cursor (siempre suena hermoso)
+      const sparkleScale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.55;
+
+          // Eco suave tipo salón de cristal / iglesia
+          delayNode = ctx.createDelay(1.0);
+          delayNode.delayTime.value = 0.36;
+          const feedback = ctx.createGain();
+          feedback.gain.value = 0.32;
+          const damp = ctx.createBiquadFilter();
+          damp.type = 'lowpass';
+          damp.frequency.value = 1600;
+
+          delayNode.connect(damp);
+          damp.connect(feedback);
+          feedback.connect(delayNode);
+          damp.connect(masterGain);
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, { duration = 2.1, volume = 0.08, type = 'sine', reverb = 0.45, delayOffset = 0 } = {}) {
+        const c = ensureContext();
+        if (!c) return;
+        const t = c.currentTime + delayOffset;
+
+        const osc = c.createOscillator();
+        const overtone = c.createOscillator();
+        const gain = c.createGain();
+        const wet = c.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, t);
+
+        const overGain = c.createGain();
+        overGain.gain.value = 0.14;
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.028);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        wet.gain.value = reverb;
+
+        osc.connect(gain);
+        overtone.connect(overGain);
+        overGain.connect(gain);
+        gain.connect(masterGain);
+        gain.connect(wet);
+        wet.connect(delayNode);
+
+        osc.start(t);
+        overtone.start(t);
+        osc.stop(t + duration + 0.05);
+        overtone.stop(t + duration + 0.05);
+      }
+
+      // Sonido suave de papel / seda al abrir el sobre
+      function playEnvelopeRustle() {
+        const c = ensureContext();
+        if (!c) return;
+        const bufferSize = c.sampleRate * 0.45;
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+
+        const noise = c.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(600, c.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2400, c.currentTime + 0.42);
+        filter.Q.value = 1.6;
+
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.45);
+
+        noise.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        noise.start();
+      }
+
+      function playOpenHarp() {
+        playEnvelopeRustle();
+        const harp = [261.63, 329.63, 349.23, 440.00, 523.25, 659.25, 783.99, 1046.50];
+        harp.forEach((f, i) => {
+          playTone(f, { duration: 2.6, volume: 0.075, type: 'sine', reverb: 0.65, delayOffset: i * 0.085 });
+        });
+      }
+
+      function playCursorChime(strong = false) {
+        if (!sfxEnabled) return;
+        const now = performance.now();
+        if (now - lastChimeAt < (strong ? 50 : 95)) return;
+        lastChimeAt = now;
+        const freq = sparkleScale[Math.floor(Math.random() * sparkleScale.length)];
+        playTone(freq, {
+          duration: strong ? 1.35 : 0.9,
+          volume: strong ? 0.065 : 0.032,
+          type: 'sine',
+          reverb: 0.55
+        });
+      }
+
+      function playCelebration() {
+        if (!sfxEnabled) return;
+        const fanfare = [523.25, 659.25, 783.99, 1046.50, 1174.66, 1318.51];
+        fanfare.forEach((f, i) => {
+          playTone(f, { duration: 2.0, volume: 0.068, type: 'sine', reverb: 0.7, delayOffset: i * 0.06 });
+        });
+      }
+
+      function startMusic() {
+        ensureContext();
+        if (musicPlaying) return;
+        musicPlaying = true;
+        updateMusicUI();
+
+        const tick = () => {
+          if (!musicPlaying) return;
+          const chord = melodyPattern[chordIndex];
+          const freq = chord[noteStep];
+          const isBass = noteStep === 0;
+          playTone(freq, {
+            duration: isBass ? 3.8 : 2.35,
+            volume: isBass ? 0.065 : 0.042,
+            type: 'sine',
+            reverb: 0.58
+          });
+          // Melodía sutil de caja musical ocasional
+          if (noteStep === 3 && Math.random() > 0.35) {
+            playTone(freq * 2, { duration: 1.8, volume: 0.022, type: 'sine', reverb: 0.7, delayOffset: 0.14 });
+          }
+          noteStep++;
+          if (noteStep >= chord.length) {
+            noteStep = 0;
+            chordIndex = (chordIndex + 1) % melodyPattern.length;
+          }
+          musicTimer = setTimeout(tick, isBass ? 620 : 540);
+        };
+        tick();
+      }
+
+      function stopMusic() {
+        musicPlaying = false;
+        if (musicTimer) clearTimeout(musicTimer);
+        updateMusicUI();
+      }
+
+      function toggleMusic() {
+        if (musicPlaying) stopMusic();
+        else startMusic();
+      }
+
+      function toggleSfx() {
+        sfxEnabled = !sfxEnabled;
+        if (sfxEnabled) playCursorChime(true);
+        const btn = document.getElementById('sfxToggle');
+        const label = document.getElementById('sfxLabel');
+        btn.classList.toggle('active', sfxEnabled);
+        label.textContent = sfxEnabled ? 'Efectos' : 'Sin FX';
+      }
+
+      function updateMusicUI() {
+        const btn = document.getElementById('musicToggle');
+        const label = document.getElementById('musicLabel');
+        btn.classList.toggle('active', musicPlaying);
+        label.textContent = musicPlaying ? 'Música' : 'Pausado';
+      }
+
+      return { playOpenHarp, playCursorChime, playCelebration, startMusic, toggleMusic, toggleSfx };
+    })();
+
+    /* ==========================================================
+       2. CANVAS: PÉTALOS AMBIENTALES + ESTELA MÁGICA DEL CURSOR
+    ========================================================== */
+    const canvas = document.getElementById('fxCanvas');
+    const cctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    const ambientPetals = [];
+    const particles = [];
+    const petalPalette = ['#FFFFFF', '#F6D8D8', '#E9B9B9', '#A82E3F', '#E4C98E'];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Crear pétalos suaves de fondo
+    const ambientCount = window.innerWidth < 720 ? 18 : 28;
+    for (let i = 0; i < ambientCount; i++) {
+      ambientPetals.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        size: 5 + Math.random() * 8,
+        vx: -0.25 + Math.random() * 0.5,
+        vy: 0.4 + Math.random() * 0.75,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.025,
+        sway: Math.random() * Math.PI * 2,
+        color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
+        alpha: 0.42 + Math.random() * 0.35
+      });
+    }
+
+    function drawPetal(x, y, size, angle, color, alpha) {
+      cctx.save();
+      cctx.translate(x, y);
+      cctx.rotate(angle);
+      cctx.globalAlpha = alpha;
+      cctx.fillStyle = color;
+      cctx.beginPath();
+      cctx.moveTo(0, -size * 0.5);
+      cctx.bezierCurveTo(size * 0.7, -size * 0.7, size * 0.85, size * 0.45, 0, size);
+      cctx.bezierCurveTo(-size * 0.85, size * 0.45, -size * 0.7, -size * 0.7, 0, -size * 0.5);
+      cctx.fill();
+      cctx.restore();
+    }
+
+    function drawHeart(x, y, size, angle, color, alpha) {
+      cctx.save();
+      cctx.translate(x, y);
+      cctx.rotate(angle);
+      cctx.globalAlpha = alpha;
+      cctx.fillStyle = color;
+      cctx.beginPath();
+      cctx.moveTo(0, size * 0.35);
+      cctx.bezierCurveTo(-size, -size * 0.45, -size * 0.5, -size * 1.15, 0, -size * 0.35);
+      cctx.bezierCurveTo(size * 0.5, -size * 1.15, size, -size * 0.45, 0, size * 0.35);
+      cctx.fill();
+      cctx.restore();
+    }
+
+    function drawSparkle(x, y, size, angle, color, alpha) {
+      cctx.save();
+      cctx.translate(x, y);
+      cctx.rotate(angle);
+      cctx.globalAlpha = alpha;
+      cctx.fillStyle = color;
+      cctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        cctx.rotate(Math.PI / 2);
+        cctx.lineTo(0, -size);
+        cctx.quadraticCurveTo(size * 0.14, -size * 0.14, size, 0);
+      }
+      cctx.fill();
+      cctx.restore();
+    }
+
+    function spawnCursorParticle(x, y) {
+      const types = ['sparkle', 'sparkle', 'heart', 'petal'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      const colors = type === 'sparkle'
+        ? ['#E8CE8E', '#C6A15B', '#FFF9EB']
+        : ['#A2293B', '#E9B9B9', '#C6A15B'];
+      particles.push({
+        type,
+        x,
+        y,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: -0.35 + Math.random() * 1.1,
+        size: type === 'sparkle' ? 4 + Math.random() * 4.5 : 5 + Math.random() * 5,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.08,
+        life: 1,
+        decay: 0.018 + Math.random() * 0.018,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+
+    function spawnBurst(x, y, count = 24) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.6 + Math.random() * 4.2;
+        const types = ['heart', 'petal', 'sparkle'];
+        const type = types[i % types.length];
+        particles.push({
+          type,
+          x,
+          y,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed - 1.2,
+          size: type === 'sparkle' ? 5 + Math.random() * 5 : 6 + Math.random() * 7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.12,
+          life: 1,
+          decay: 0.009 + Math.random() * 0.01,
+          gravity: 0.06,
+          color: petalPalette[Math.floor(Math.random() * petalPalette.length)]
+        });
+      }
+    }
+
+    function animate() {
+      cctx.clearRect(0, 0, W, H);
+
+      // Pétalos cayendo suavemente
+      for (const p of ambientPetals) {
+        p.sway += 0.014;
+        p.x += p.vx + Math.sin(p.sway) * 0.45;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y > H + 20) {
+          p.y = -20;
+          p.x = Math.random() * W;
+        }
+        if (p.x > W + 20) p.x = -20;
+        if (p.x < -20) p.x = W + 20;
+        drawPetal(p.x, p.y, p.size, p.angle, p.color, p.alpha);
+      }
+
+      // Partículas del cursor y explosiones
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        if (pt.gravity) pt.vy += pt.gravity;
+        pt.angle += pt.spin;
+        pt.life -= pt.decay;
+        if (pt.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        if (pt.type === 'heart') drawHeart(pt.x, pt.y, pt.size, pt.angle, pt.color, pt.life);
+        else if (pt.type === 'petal') drawPetal(pt.x, pt.y, pt.size, pt.angle, pt.color, pt.life);
+        else drawSparkle(pt.x, pt.y, pt.size, pt.angle, pt.color, pt.life);
+      }
+
+      // Limitar partículas para mantener fluidez
+      if (particles.length > 260) particles.splice(0, particles.length - 260);
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* ==========================================================
+       3. CURSOR PERSONALIZADO & EFECTOS AL MOVER / HACER CLIC
+    ========================================================== */
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+    let lastTrail = 0;
+
+    function updateRingPosition() {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(updateRingPosition);
+    }
+    updateRingPosition();
+
+    document.addEventListener('pointermove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.opacity = '1';
+      cursorRing.style.opacity = '1';
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+
+      const now = performance.now();
+      if (now - lastTrail > 26) {
+        spawnCursorParticle(mouseX, mouseY);
+        lastTrail = now;
+      }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      cursorRing.classList.add('clicking');
+      spawnBurst(e.clientX, e.clientY, 12);
+      if (document.getElementById('envelope-overlay').classList.contains('opened')) {
+        WeddingAudio.playCursorChime(true);
+      }
+    });
+
+    document.addEventListener('pointerup', () => {
+      cursorRing.classList.remove('clicking');
+    });
+
+    document.addEventListener('pointerleave', () => {
+      cursorDot.style.opacity = '0';
+      cursorRing.style.opacity = '0';
+    });
+
+    // Efecto hover + suave sonido de arpa en botones y tarjetas
+    document.querySelectorAll('.interactive, a, button').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursorRing.classList.add('hovering');
+        if (document.getElementById('envelope-overlay').classList.contains('opened')) {
+          WeddingAudio.playCursorChime(false);
+        }
+      });
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
+    });
+
+    /* ==========================================================
+       4. APERTURA DEL SOBRE & CONTROLES
+    ========================================================== */
+    document.getElementById('openBtn').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+      WeddingAudio.playOpenHarp();
+      setTimeout(() => WeddingAudio.startMusic(), 520);
+
+      document.getElementById('envelope-overlay').classList.add('opened');
+      document.body.classList.remove('locked');
+    });
+
+    document.getElementById('musicToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      WeddingAudio.toggleMusic();
+    });
+
+    document.getElementById('sfxToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      WeddingAudio.toggleSfx();
+    });
+
+    /* ==========================================================
+       5. CUENTA REGRESIVA (16 de enero de 2027, 11:30 AM hora Perú UTC-5)
+    ========================================================== */
+    const weddingDate = new Date('2027-01-16T11:30:00-05:00').getTime();
+
+    function updateCountdown() {
+      const diff = weddingDate - Date.now();
+      if (diff <= 0) {
+        document.getElementById('countdownGrid').style.display = 'none';
+        document.getElementById('countdownDone').style.display = 'block';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ==========================================================
+       6. ANIMACIÓN AL HACER SCROLL
+    ========================================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* ==========================================================
+       7. TOAST, COPIAR DIRECCIÓN & ARCHIVO DE CALENDARIO (.ics)
+    ========================================================== */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function copyText(text, successMsg) {
+      WeddingAudio.playCursorChime(true);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(successMsg);
+    }
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Martin y Soledad//Boda 2027//ES',
+        'BEGIN:VEVENT',
+        'DTSTART:20270116T163000Z',
+        'DTEND:20270116T223000Z',
+        'SUMMARY:Boda de Martín Zavaleta y Soledad Arapa',
+        'DESCRIPTION:Matrimonio civil: Oficina de Registro Civil de Lurín (11:30 AM). Recepción: Estancia de Lurín Mz ÑH lote 8. Mapa: https://maps.app.goo.gl/kFX93vdF5VNifxm5A?g_st=iw',
+        'LOCATION:Estancia de Lurín Mz ÑH lote 8, Lurín, Lima',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Boda-Martin-y-Soledad.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      WeddingAudio.playCelebration();
+      showToast('Evento guardado en tu calendario');
+    });
+
+    /* ==========================================================
+       8. BOTÓN DE LLUVIA DE AMOR / BUENOS DESEOS
+    ========================================================== */
+    let wishCount = Number(localStorage.getItem('ms_wishes') || 0);
+    const wishText = document.getElementById('wishCountText');
+    if (wishCount > 0) {
+      wishText.textContent = `Has enviado ${wishCount} ${wishCount === 1 ? 'deseo' : 'deseos'} de amor ♥`;
+    }
+
+    document.getElementById('wishBtn').addEventListener('click', (e) => {
+      wishCount++;
+      localStorage.setItem('ms_wishes', String(wishCount));
+      wishText.textContent = `¡Gracias! Has enviado ${wishCount} ${wishCount === 1 ? 'deseo' : 'deseos'} de amor ♥`;
+      WeddingAudio.playCelebration();
+
+      const r = e.currentTarget.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 48);
+      setTimeout(() => spawnBurst(W * 0.25, H * 0.45, 22), 180);
+      setTimeout(() => spawnBurst(W * 0.75, H * 0.45, 22), 320);
+      showToast('¡Muchas gracias por tus buenos deseos! 💕');
+    });
+
+    /* ==========================================================
+       9. CONFIRMACIÓN POR WHATSAPP
+    ========================================================== */
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const attendance = document.getElementById('guestAttendance').value;
+      const msg = document.getElementById('guestMessage').value.trim();
+
+      const text = [
+        '¡Hola Martín y Soledad! 💍',
+        `Soy *${name}*.`,
+        attendance,
+        msg ? `\n"${msg}"` : ''
+      ].filter(Boolean).join('\n');
+
+      WeddingAudio.playCelebration();
+      const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me/';
+      window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
