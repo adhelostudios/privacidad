@@ -304,78 +304,6 @@
     }
 
     /* ============================================================
-       CONTROLES FLOTANTES DE AUDIO (Música & Sonidos del cursor)
-    ============================================================ */
-    .audio-dock {
-      position: fixed;
-      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      right: 18px;
-      z-index: 80;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      width: max-content;
-      max-width: calc(100vw - 24px);
-      border-radius: 999px;
-      background: rgba(255, 253, 249, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 28px rgba(43, 36, 32, 0.14);
-    }
-
-    .audio-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.67rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      padding: 7px 12px;
-      border-radius: 999px;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .audio-btn.active {
-      background: var(--ruby);
-      color: var(--ivory);
-    }
-
-    .audio-btn:hover:not(.active) {
-      background: rgba(198, 161, 91, 0.2);
-    }
-
-    .eq-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-    }
-
-    .eq-bars i {
-      display: block;
-      width: 2px;
-      background: currentColor;
-      border-radius: 2px;
-      height: 4px;
-    }
-
-    .audio-btn.active .eq-bars i:nth-child(1) { animation: eq 0.8s ease-in-out infinite; }
-    .audio-btn.active .eq-bars i:nth-child(2) { animation: eq 0.8s ease-in-out 0.2s infinite; }
-    .audio-btn.active .eq-bars i:nth-child(3) { animation: eq 0.8s ease-in-out 0.4s infinite; }
-
-    @keyframes eq {
-      0%, 100% { height: 3px; }
-      50% { height: 11px; }
-    }
-
-    /* ============================================================
        CONTENEDOR PRINCIPAL & ANIMACIONES AL HACER SCROLL
     ============================================================ */
     main {
@@ -383,7 +311,7 @@
       z-index: 2;
       max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.25rem calc(6.2rem + env(safe-area-inset-bottom, 0px));
+      padding: 2rem 1.25rem calc(4rem + env(safe-area-inset-bottom, 0px));
     }
 
     section {
@@ -1109,16 +1037,15 @@
       .countdown-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .audio-dock {
-        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
-      }
     }
   </style>
 </head>
 <body class="locked">
+
+  <!-- Audio MP3 directo (se reproduce completo al tocar el sello, sin botones para pausar) -->
+  <audio id="weddingMusic" preload="auto">
+    <source src="https://files.catbox.moe/18r430.mp3" type="audio/mpeg" />
+  </audio>
 
   <!-- Canvas para pétalos flotantes, estela dorada del cursor y estallidos -->
   <canvas id="fxCanvas"></canvas>
@@ -1146,20 +1073,8 @@
       </button>
 
       <p class="envelope-hint">Toca el sello para abrir</p>
-      <p class="envelope-sound-note">♪ Activa la marcha nupcial y efectos mágicos</p>
+      <p class="envelope-sound-note">♪ Activa la música y los efectos mágicos</p>
     </div>
-  </div>
-
-  <!-- Controles flotantes de música y efectos -->
-  <div class="audio-dock">
-    <button class="audio-btn interactive" id="musicToggle" title="Activar o pausar marcha nupcial">
-      <span class="eq-bars"><i></i><i></i><i></i></span>
-      <span id="musicLabel">Marcha Nupcial</span>
-    </button>
-    <button class="audio-btn active interactive" id="sfxToggle" title="Activar o silenciar sonidos del cursor">
-      <span>♪</span>
-      <span id="sfxLabel">Efectos</span>
-    </button>
   </div>
 
   <!-- ============================================================
@@ -1414,7 +1329,7 @@
   </footer>
 
   <!-- ============================================================
-       JAVASCRIPT: MARCHA NUPCIAL (Web Audio API) + CURSOR + PÉTALOS
+       JAVASCRIPT: AUDIO MP3 + CURSOR MÁGICO + PÉTALOS + LÓGICA
   ============================================================ -->
   <script>
     /* ==========================================================
@@ -1446,297 +1361,7 @@
     }
 
     /* ==========================================================
-       1. MOTOR DE AUDIO: MARCHA NUPCIAL ALEGRE (Mendelssohn)
-          Sonido brillante tipo órgano/campanas de boda sin MP3 externos
-    ========================================================== */
-    const WeddingAudio = (() => {
-      let ctx = null;
-      let masterGain = null;
-      let delayNode = null;
-      let musicTimer = null;
-      let musicPlaying = false;
-      let sfxEnabled = true;
-      let lastChimeAt = 0;
-      let stepIndex = 0;
-
-      // Frecuencias en Do Mayor (brillante y alegre)
-      const N = {
-        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
-        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, B5: 987.77,
-        C6: 1046.50
-      };
-
-      // Partitura de la Marcha Nupcial de Mendelssohn (Fanfarria + Tema alegre)
-      // Cada paso: { notes: [...], dur: duración en ms, vol: volumen, bass: nota bajo }
-      const weddingMarchScore = [
-        // Fanfarria inicial ("Ta-ta-ta-TAAA!")
-        { notes: [N.C4, N.E4, N.G4], dur: 170, vol: 0.065 },
-        { notes: [N.C4, N.E4, N.G4], dur: 170, vol: 0.065 },
-        { notes: [N.C4, N.E4, N.G4], dur: 170, vol: 0.065 },
-        { notes: [N.C4, N.E4, N.G4, N.C5], dur: 680, vol: 0.095, bass: N.C3 },
-
-        // Segunda fanfarria ascendente
-        { notes: [N.D4, N.G4, N.B4], dur: 170, vol: 0.065 },
-        { notes: [N.D4, N.G4, N.B4], dur: 170, vol: 0.065 },
-        { notes: [N.D4, N.G4, N.B4], dur: 170, vol: 0.065 },
-        { notes: [N.D4, N.G4, N.B4, N.D5], dur: 680, vol: 0.095, bass: N.G3 },
-
-        // Tema principal alegre ("Taaa-da, da-da-da, da-da...")
-        { notes: [N.C5, N.E5, N.G5], dur: 460, vol: 0.09, bass: N.C3 },
-        { notes: [N.G5], dur: 220, vol: 0.075 },
-        { notes: [N.G5], dur: 220, vol: 0.075 },
-        { notes: [N.F5], dur: 320, vol: 0.08, bass: N.F3 },
-        { notes: [N.E5], dur: 320, vol: 0.08, bass: N.C3 },
-        { notes: [N.D5], dur: 460, vol: 0.085, bass: N.G3 },
-        { notes: [N.C5], dur: 230, vol: 0.08 },
-        { notes: [N.B4], dur: 230, vol: 0.08 },
-        { notes: [N.C5, N.E5], dur: 640, vol: 0.09, bass: N.C3 },
-
-        // Continuación festiva
-        { notes: [N.G4, N.C5, N.E5], dur: 440, vol: 0.085, bass: N.C3 },
-        { notes: [N.E5], dur: 220, vol: 0.075 },
-        { notes: [N.E5], dur: 220, vol: 0.075 },
-        { notes: [N.D5], dur: 320, vol: 0.08, bass: N.G3 },
-        { notes: [N.C5], dur: 320, vol: 0.08, bass: N.A3 },
-        { notes: [N.B4], dur: 440, vol: 0.08, bass: N.E3 },
-        { notes: [N.C5], dur: 220, vol: 0.075 },
-        { notes: [N.D5], dur: 220, vol: 0.075 },
-        { notes: [N.E5, N.G5], dur: 520, vol: 0.09, bass: N.C3 },
-        { notes: [N.C5], dur: 240, vol: 0.075 },
-
-        // Cierre triunfal con campanitas
-        { notes: [N.D5, N.F5, N.A5], dur: 360, vol: 0.085, bass: N.D3 },
-        { notes: [N.E5, N.G5], dur: 360, vol: 0.085, bass: N.C3 },
-        { notes: [N.D5, N.G5, N.B5], dur: 420, vol: 0.09, bass: N.G3 },
-        { notes: [N.C5, N.E5, N.G5, N.C6], dur: 900, vol: 0.1, bass: N.C3 },
-        // Breve respiro antes de repetir
-        { notes: [], dur: 350, vol: 0 }
-      ];
-
-      // Escala alegre de Do Mayor para efectos del cursor
-      const sparkleScale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
-
-      function ensureContext() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          ctx = new AudioCtx();
-
-          masterGain = ctx.createGain();
-          masterGain.gain.value = 0.58;
-
-          // Eco suave tipo catedral / salón de fiesta
-          delayNode = ctx.createDelay(1.0);
-          delayNode.delayTime.value = 0.28;
-          const feedback = ctx.createGain();
-          feedback.gain.value = 0.26;
-          const damp = ctx.createBiquadFilter();
-          damp.type = 'lowpass';
-          damp.frequency.value = 2100;
-
-          delayNode.connect(damp);
-          damp.connect(feedback);
-          feedback.connect(delayNode);
-          damp.connect(masterGain);
-          masterGain.connect(ctx.destination);
-        }
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
-        return ctx;
-      }
-
-      // Sonido alegre y brillante (combinación de órgano festivo + campana suave)
-      function playMarchNote(freq, { duration = 0.5, volume = 0.08, isBass = false } = {}) {
-        const c = ensureContext();
-        if (!c) return;
-        const t = c.currentTime;
-
-        const osc1 = c.createOscillator();
-        const osc2 = c.createOscillator();
-        const filter = c.createBiquadFilter();
-        const gain = c.createGain();
-        const wet = c.createGain();
-
-        osc1.type = isBass ? 'triangle' : 'triangle';
-        osc1.frequency.setValueAtTime(freq, t);
-
-        osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(isBass ? freq * 2 : freq * 2, t);
-
-        const overGain = c.createGain();
-        overGain.gain.value = isBass ? 0.22 : 0.35;
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(isBass ? 900 : 2800, t);
-
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(volume, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(volume * 0.65, t + duration * 0.35);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-
-        wet.gain.value = isBass ? 0.2 : 0.42;
-
-        osc1.connect(filter);
-        osc2.connect(overGain);
-        overGain.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
-        gain.connect(wet);
-        wet.connect(delayNode);
-
-        osc1.start(t);
-        osc2.start(t);
-        osc1.stop(t + duration + 0.05);
-        osc2.stop(t + duration + 0.05);
-      }
-
-      // Sonido de campanita / arpa para el cursor
-      function playTone(freq, { duration = 1.4, volume = 0.06, reverb = 0.55, delayOffset = 0 } = {}) {
-        const c = ensureContext();
-        if (!c) return;
-        const t = c.currentTime + delayOffset;
-
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        const wet = c.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, t);
-
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(volume, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-
-        wet.gain.value = reverb;
-
-        osc.connect(gain);
-        gain.connect(masterGain);
-        gain.connect(wet);
-        wet.connect(delayNode);
-
-        osc.start(t);
-        osc.stop(t + duration + 0.05);
-      }
-
-      // Sonido suave de papel al abrir el sobre
-      function playEnvelopeRustle() {
-        const c = ensureContext();
-        if (!c) return;
-        const bufferSize = c.sampleRate * 0.4;
-        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.45;
-
-        const noise = c.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = c.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(650, c.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(2400, c.currentTime + 0.38);
-        filter.Q.value = 1.5;
-
-        const g = c.createGain();
-        g.gain.setValueAtTime(0.0001, c.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.1, c.currentTime + 0.08);
-        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.4);
-
-        noise.connect(filter);
-        filter.connect(g);
-        g.connect(masterGain);
-        noise.start();
-      }
-
-      function playOpenHarp() {
-        playEnvelopeRustle();
-        // Campanadas alegres de apertura
-        const bells = [523.25, 659.25, 783.99, 1046.50];
-        bells.forEach((f, i) => {
-          playTone(f, { duration: 1.5, volume: 0.075, reverb: 0.6, delayOffset: i * 0.07 });
-        });
-      }
-
-      function playCursorChime(strong = false) {
-        if (!sfxEnabled) return;
-        const now = performance.now();
-        if (now - lastChimeAt < (strong ? 50 : 95)) return;
-        lastChimeAt = now;
-        const freq = sparkleScale[Math.floor(Math.random() * sparkleScale.length)];
-        playTone(freq, {
-          duration: strong ? 1.1 : 0.75,
-          volume: strong ? 0.06 : 0.03,
-          reverb: 0.5
-        });
-      }
-
-      function playCelebration() {
-        if (!sfxEnabled) return;
-        const fanfare = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-        fanfare.forEach((f, i) => {
-          playTone(f, { duration: 1.6, volume: 0.07, reverb: 0.65, delayOffset: i * 0.06 });
-        });
-      }
-
-      function startMusic() {
-        ensureContext();
-        if (musicPlaying) return;
-        musicPlaying = true;
-        updateMusicUI();
-
-        const tick = () => {
-          if (!musicPlaying) return;
-          const step = weddingMarchScore[stepIndex];
-          const sec = (step.dur / 1000) * 1.12;
-
-          if (step.notes.length) {
-            step.notes.forEach((freq) => {
-              playMarchNote(freq, { duration: sec, volume: step.vol / Math.max(1, step.notes.length * 0.65) });
-            });
-          }
-          if (step.bass) {
-            playMarchNote(step.bass, { duration: sec * 1.15, volume: 0.075, isBass: true });
-          }
-
-          stepIndex = (stepIndex + 1) % weddingMarchScore.length;
-          musicTimer = setTimeout(tick, step.dur);
-        };
-        tick();
-      }
-
-      function stopMusic() {
-        musicPlaying = false;
-        if (musicTimer) clearTimeout(musicTimer);
-        updateMusicUI();
-      }
-
-      function toggleMusic() {
-        if (musicPlaying) stopMusic();
-        else startMusic();
-      }
-
-      function toggleSfx() {
-        sfxEnabled = !sfxEnabled;
-        if (sfxEnabled) playCursorChime(true);
-        const btn = document.getElementById('sfxToggle');
-        const label = document.getElementById('sfxLabel');
-        btn.classList.toggle('active', sfxEnabled);
-        label.textContent = sfxEnabled ? 'Efectos' : 'Sin FX';
-      }
-
-      function updateMusicUI() {
-        const btn = document.getElementById('musicToggle');
-        const label = document.getElementById('musicLabel');
-        btn.classList.toggle('active', musicPlaying);
-        label.textContent = musicPlaying ? 'Marcha Nupcial' : 'Pausado';
-      }
-
-      return { playOpenHarp, playCursorChime, playCelebration, startMusic, toggleMusic, toggleSfx };
-    })();
-
-    /* ==========================================================
-       2. CANVAS: PÉTALOS AMBIENTALES + ESTELA MÁGICA DEL CURSOR
+       1. CANVAS: PÉTALOS AMBIENTALES + ESTELA MÁGICA DEL CURSOR
     ========================================================== */
     const canvas = document.getElementById('fxCanvas');
     const cctx = canvas.getContext('2d');
@@ -1758,7 +1383,6 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    // Crear pétalos suaves de fondo
     const ambientCount = window.innerWidth < 720 ? 18 : 28;
     for (let i = 0; i < ambientCount; i++) {
       ambientPetals.push({
@@ -1866,7 +1490,6 @@
     function animate() {
       cctx.clearRect(0, 0, W, H);
 
-      // Pétalos cayendo suavemente
       for (const p of ambientPetals) {
         p.sway += 0.014;
         p.x += p.vx + Math.sin(p.sway) * 0.45;
@@ -1881,7 +1504,6 @@
         drawPetal(p.x, p.y, p.size, p.angle, p.color, p.alpha);
       }
 
-      // Partículas del cursor y explosiones
       for (let i = particles.length - 1; i >= 0; i--) {
         const pt = particles[i];
         pt.x += pt.vx;
@@ -1898,15 +1520,13 @@
         else drawSparkle(pt.x, pt.y, pt.size, pt.angle, pt.color, pt.life);
       }
 
-      // Limitar partículas para mantener fluidez
       if (particles.length > 260) particles.splice(0, particles.length - 260);
-
       requestAnimationFrame(animate);
     }
     animate();
 
     /* ==========================================================
-       3. CURSOR PERSONALIZADO & EFECTOS AL MOVER / HACER CLIC
+       2. CURSOR PERSONALIZADO
     ========================================================== */
     const cursorDot = document.getElementById('cursorDot');
     const cursorRing = document.getElementById('cursorRing');
@@ -1940,9 +1560,6 @@
     document.addEventListener('pointerdown', (e) => {
       cursorRing.classList.add('clicking');
       spawnBurst(e.clientX, e.clientY, 12);
-      if (document.getElementById('envelope-overlay').classList.contains('opened')) {
-        WeddingAudio.playCursorChime(true);
-      }
     });
 
     document.addEventListener('pointerup', () => {
@@ -1954,42 +1571,31 @@
       cursorRing.style.opacity = '0';
     });
 
-    // Efecto hover + suave sonido de arpa en botones y tarjetas
     document.querySelectorAll('.interactive, a, button').forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        cursorRing.classList.add('hovering');
-        if (document.getElementById('envelope-overlay').classList.contains('opened')) {
-          WeddingAudio.playCursorChime(false);
-        }
-      });
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
       el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
     });
 
     /* ==========================================================
-       4. APERTURA DEL SOBRE & CONTROLES
+       3. APERTURA DEL SOBRE & REPRODUCCIÓN DEL MP3
     ========================================================== */
+    const weddingMusic = document.getElementById('weddingMusic');
+    weddingMusic.volume = 0.85;
+
     document.getElementById('openBtn').addEventListener('click', (e) => {
       const rect = e.currentTarget.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
-      WeddingAudio.playOpenHarp();
-      setTimeout(() => WeddingAudio.startMusic(), 420);
+
+      weddingMusic.play().catch((err) => {
+        console.log('No se pudo reproducir el audio automáticamente:', err);
+      });
 
       document.getElementById('envelope-overlay').classList.add('opened');
       document.body.classList.remove('locked');
     });
 
-    document.getElementById('musicToggle').addEventListener('click', (e) => {
-      e.stopPropagation();
-      WeddingAudio.toggleMusic();
-    });
-
-    document.getElementById('sfxToggle').addEventListener('click', (e) => {
-      e.stopPropagation();
-      WeddingAudio.toggleSfx();
-    });
-
     /* ==========================================================
-       5. CUENTA REGRESIVA (16 de enero de 2027, 11:30 AM hora Perú UTC-5)
+       4. CUENTA REGRESIVA (16 de enero de 2027, 11:30 AM hora Perú UTC-5)
     ========================================================== */
     const weddingDate = new Date('2027-01-16T11:30:00-05:00').getTime();
 
@@ -2013,7 +1619,7 @@
     setInterval(updateCountdown, 1000);
 
     /* ==========================================================
-       6. ANIMACIÓN AL HACER SCROLL
+       5. ANIMACIÓN AL HACER SCROLL
     ========================================================== */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -2026,7 +1632,7 @@
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
     /* ==========================================================
-       7. TOAST, COPIAR DIRECCIÓN & ARCHIVO DE CALENDARIO (.ics)
+       6. TOAST, COPIAR DIRECCIÓN & ARCHIVO DE CALENDARIO (.ics)
     ========================================================== */
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -2036,7 +1642,6 @@
     }
 
     function copyText(text, successMsg) {
-      WeddingAudio.playCursorChime(true);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
       } else {
@@ -2075,12 +1680,11 @@
       a.download = 'Boda-Martin-y-Soledad.ics';
       a.click();
       URL.revokeObjectURL(url);
-      WeddingAudio.playCelebration();
       showToast('Evento guardado en tu calendario');
     });
 
     /* ==========================================================
-       8. BOTÓN DE LLUVIA DE AMOR / BUENOS DESEOS
+       7. BOTÓN DE LLUVIA DE AMOR / BUENOS DESEOS
     ========================================================== */
     let wishCount = 0;
     try {
@@ -2097,7 +1701,6 @@
         localStorage.setItem('ms_wishes', String(wishCount));
       } catch (err) {}
       wishText.textContent = `¡Gracias! Has enviado ${wishCount} ${wishCount === 1 ? 'deseo' : 'deseos'} de amor ♥`;
-      WeddingAudio.playCelebration();
 
       const r = e.currentTarget.getBoundingClientRect();
       spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 48);
@@ -2107,7 +1710,7 @@
     });
 
     /* ==========================================================
-       9. CONFIRMACIÓN POR WHATSAPP
+       8. CONFIRMACIÓN POR WHATSAPP
     ========================================================== */
     document.getElementById('rsvpForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2122,7 +1725,6 @@
         msg ? `\n"${msg}"` : ''
       ].filter(Boolean).join('\n');
 
-      WeddingAudio.playCelebration();
       const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me/';
       window.open(`${base}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     });
