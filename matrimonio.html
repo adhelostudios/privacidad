@@ -9,7 +9,7 @@
   <!-- Vista previa al compartir por WhatsApp / redes -->
   <meta property="og:title" content="¡Nos Casamos! Martín & Soledad" />
   <meta property="og:description" content="16 de enero de 2027 · 11:30 AM · Lurín, Lima" />
-  <meta property="og:image" content="https://i.ibb.co/x0qNBbJ/Gemini-Generated-Image-9fd4ac9a761d9064.jpg" />
+  <meta property="og:image" content="https://i.ibb.co/zV6Zbtt2/Gemini-Generated-Image-3304076224d7c721.jpg" />
   <meta property="og:type" content="website" />
 
   <!-- Tipografías editoriales de Google Fonts -->
@@ -366,9 +366,9 @@
       height: 4px;
     }
 
-    .audio-btn.active .eq-bars i:nth-child(1) { animation: eq 0.8s ease-in-out infinite; }
-    .audio-btn.active .eq-bars i:nth-child(2) { animation: eq 0.8s ease-in-out 0.2s infinite; }
-    .audio-btn.active .eq-bars i:nth-child(3) { animation: eq 0.8s ease-in-out 0.4s infinite; }
+    .audio-btn.active .eq-bars i:nth-child(1) { animation: eq 0.65s ease-in-out infinite; }
+    .audio-btn.active .eq-bars i:nth-child(2) { animation: eq 0.65s ease-in-out 0.18s infinite; }
+    .audio-btn.active .eq-bars i:nth-child(3) { animation: eq 0.65s ease-in-out 0.34s infinite; }
 
     @keyframes eq {
       0%, 100% { height: 3px; }
@@ -1146,7 +1146,7 @@
       </button>
 
       <p class="envelope-hint">Toca el sello para abrir</p>
-      <p class="envelope-sound-note">♪ Activa música y efectos mágicos</p>
+      <p class="envelope-sound-note">♪ Activa música festiva y efectos mágicos</p>
     </div>
   </div>
 
@@ -1197,7 +1197,7 @@
       <div class="portrait-wrap interactive">
         <div class="portrait-inner">
           <img
-            src="https://i.ibb.co/x0qNBbJ/Gemini-Generated-Image-9fd4ac9a761d9064.jpg"
+            src="https://i.ibb.co/zV6Zbtt2/Gemini-Generated-Image-3304076224d7c721.jpg"
             alt="Martín Zavaleta y Soledad Arapa"
             id="couplePhoto"
             referrerpolicy="no-referrer"
@@ -1414,7 +1414,7 @@
   </footer>
 
   <!-- ============================================================
-       JAVASCRIPT: AUDIO WEB API + CURSOR MÁGICO + PÉTALOS + LÓGICA
+       JAVASCRIPT: AUDIO FESTIVO + CURSOR MÁGICO + PÉTALOS + LÓGICA
   ============================================================ -->
   <script>
     /* ==========================================================
@@ -1449,29 +1449,71 @@
     }
 
     /* ==========================================================
-       1. MOTOR DE AUDIO ROMÁNTICO (Web Audio API — Sin MP3 externos)
+       1. MOTOR DE AUDIO FESTIVO Y ALEGRE (Web Audio API — Sin MP3)
+          Arreglo alegre en Sol Mayor a 124 BPM con piano/marimba,
+          acordes rasgueados, bajo saltarín, percusión suave y
+          destellos de glockenspiel.
     ========================================================== */
     const WeddingAudio = (() => {
       let ctx = null;
       let masterGain = null;
       let delayNode = null;
+      let noiseBuffer = null;
       let musicTimer = null;
       let musicPlaying = false;
       let sfxEnabled = true;
       let lastChimeAt = 0;
-      let chordIndex = 0;
-      let noteStep = 0;
+      let stepIndex = 0;
 
-      // Acordes románticos cálidos (Fmaj7 - Dm7 - Bbmaj7 - C7)
-      const melodyPattern = [
-        [174.61, 261.63, 329.63, 440.00, 523.25, 440.00], // Fmaj7
-        [146.83, 220.00, 261.63, 349.23, 392.00, 349.23], // Dm7
-        [116.54, 174.61, 220.00, 293.66, 349.23, 293.66], // Bbmaj7
-        [130.81, 196.00, 233.08, 329.63, 392.00, 329.63]  // C7
+      const STEP_MS = Math.round(60000 / 124 / 2); // ~242 ms (corchea a 124 BPM)
+
+      // Progresión alegre y festiva de 8 compases en Sol Mayor
+      // (G - D - Em - C - C - G/B - Am7 - D)
+      const songBars = [
+        {
+          bass: 98.00, altBass: 146.83,             // G2 / D3
+          chord: [196.00, 246.94, 293.66],          // G3 - B3 - D4
+          melody: [783.99, 0, 587.33, 493.88, 587.33, 0, 659.25, 587.33]
+        },
+        {
+          bass: 146.83, altBass: 110.00,            // D3 / A2
+          chord: [185.00, 220.00, 293.66],          // F#3 - A3 - D4
+          melody: [739.99, 0, 587.33, 440.00, 587.33, 0, 659.25, 739.99]
+        },
+        {
+          bass: 82.41, altBass: 123.47,             // E2 / B2
+          chord: [196.00, 246.94, 329.63],          // G3 - B3 - E4
+          melody: [783.99, 0, 659.25, 493.88, 659.25, 0, 587.33, 493.88]
+        },
+        {
+          bass: 130.81, altBass: 98.00,             // C3 / G2
+          chord: [196.00, 261.63, 329.63],          // G3 - C4 - E4
+          melody: [523.25, 659.25, 783.99, 0, 659.25, 587.33, 523.25, 587.33]
+        },
+        {
+          bass: 130.81, altBass: 98.00,             // C3 / G2 (segunda frase más arriba)
+          chord: [196.00, 261.63, 329.63],          // G3 - C4 - E4
+          melody: [659.25, 0, 783.99, 659.25, 523.25, 0, 659.25, 783.99]
+        },
+        {
+          bass: 123.47, altBass: 98.00,             // B2 / G2 (G/B)
+          chord: [196.00, 246.94, 293.66],          // G3 - B3 - D4
+          melody: [783.99, 0, 587.33, 493.88, 587.33, 0, 783.99, 739.99]
+        },
+        {
+          bass: 110.00, altBass: 164.81,            // A2 / E3 (Am7)
+          chord: [196.00, 261.63, 329.63],          // G3 - C4 - E4
+          melody: [659.25, 0, 523.25, 659.25, 880.00, 0, 783.99, 659.25]
+        },
+        {
+          bass: 146.83, altBass: 110.00,            // D3 / A2 (D)
+          chord: [185.00, 220.00, 293.66, 392.00],  // Dadd/7 festivo -> vuelve a G
+          melody: [739.99, 0, 880.00, 739.99, 587.33, 0, 659.25, 739.99]
+        }
       ];
 
-      // Escala pentatónica de Fa Mayor para sonidos del cursor (siempre suena hermoso)
-      const sparkleScale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+      // Escala pentatónica de Sol Mayor para los destellos del cursor
+      const sparkleScale = [587.33, 659.25, 783.99, 880.00, 987.77, 1174.66, 1318.51, 1567.98];
 
       function ensureContext() {
         if (!ctx) {
@@ -1479,23 +1521,39 @@
           if (!AudioCtx) return null;
           ctx = new AudioCtx();
 
-          masterGain = ctx.createGain();
-          masterGain.gain.value = 0.55;
+          // Compresor suave para mantener el audio alegre, nítido y sin saturar
+          const compressor = ctx.createDynamicsCompressor();
+          compressor.threshold.value = -16;
+          compressor.knee.value = 18;
+          compressor.ratio.value = 3;
+          compressor.attack.value = 0.005;
+          compressor.release.value = 0.14;
 
-          // Eco suave tipo salón de cristal / iglesia
-          delayNode = ctx.createDelay(1.0);
-          delayNode.delayTime.value = 0.36;
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.56;
+
+          // Eco corto y luminoso de salón abierto / jardín
+          delayNode = ctx.createDelay(0.6);
+          delayNode.delayTime.value = 0.24;
           const feedback = ctx.createGain();
-          feedback.gain.value = 0.32;
+          feedback.gain.value = 0.18;
           const damp = ctx.createBiquadFilter();
           damp.type = 'lowpass';
-          damp.frequency.value = 1600;
+          damp.frequency.value = 2200;
 
           delayNode.connect(damp);
           damp.connect(feedback);
           feedback.connect(delayNode);
           damp.connect(masterGain);
-          masterGain.connect(ctx.destination);
+
+          masterGain.connect(compressor);
+          compressor.connect(ctx.destination);
+
+          // Buffer reutilizable de ruido blanco para percusión y sobre
+          const len = Math.floor(ctx.sampleRate * 0.5);
+          noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
         }
         if (ctx.state === 'suspended') {
           ctx.resume().catch(() => {});
@@ -1503,7 +1561,8 @@
         return ctx;
       }
 
-      function playTone(freq, { duration = 2.1, volume = 0.08, type = 'sine', reverb = 0.45, delayOffset = 0 } = {}) {
+      // Nota brillante para arpa, campanitas y efectos del cursor
+      function playTone(freq, { duration = 1.4, volume = 0.075, type = 'sine', reverb = 0.42, delayOffset = 0 } = {}) {
         const c = ensureContext();
         if (!c) return;
         const t = c.currentTime + delayOffset;
@@ -1518,12 +1577,11 @@
 
         overtone.type = 'triangle';
         overtone.frequency.setValueAtTime(freq * 2, t);
-
         const overGain = c.createGain();
-        overGain.gain.value = 0.14;
+        overGain.gain.value = 0.16;
 
         gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(volume, t + 0.028);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.014);
         gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
 
         wet.gain.value = reverb;
@@ -1537,44 +1595,261 @@
 
         osc.start(t);
         overtone.start(t);
-        osc.stop(t + duration + 0.05);
-        overtone.stop(t + duration + 0.05);
+        osc.stop(t + duration + 0.04);
+        overtone.stop(t + duration + 0.04);
+      }
+
+      // Melodía principal tipo piano brillante / marimba cálida
+      function playMelodyNote(freq, duration = 0.36, volume = 0.075) {
+        const c = ensureContext();
+        if (!c) return;
+        const t = c.currentTime;
+
+        const osc = c.createOscillator();
+        const harmonic = c.createOscillator();
+        const hGain = c.createGain();
+        const filter = c.createBiquadFilter();
+        const gain = c.createGain();
+        const wet = c.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+
+        harmonic.type = 'sine';
+        harmonic.frequency.setValueAtTime(freq * 2, t);
+        hGain.gain.value = 0.2;
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(3400, t);
+        filter.frequency.exponentialRampToValueAtTime(1250, t + duration);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        wet.gain.value = 0.28;
+
+        osc.connect(filter);
+        harmonic.connect(hGain);
+        hGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        gain.connect(wet);
+        wet.connect(delayNode);
+
+        osc.start(t);
+        harmonic.start(t);
+        osc.stop(t + duration + 0.03);
+        harmonic.stop(t + duration + 0.03);
+      }
+
+      // Destello de campana / glockenspiel para la parte festiva
+      function playBell(freq, volume = 0.032) {
+        const c = ensureContext();
+        if (!c) return;
+        const t = c.currentTime;
+
+        const osc = c.createOscillator();
+        const over = c.createOscillator();
+        const oGain = c.createGain();
+        const gain = c.createGain();
+        const wet = c.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        over.type = 'sine';
+        over.frequency.setValueAtTime(freq * 3, t);
+        oGain.gain.value = 0.1;
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+
+        wet.gain.value = 0.42;
+
+        osc.connect(gain);
+        over.connect(oGain);
+        oGain.connect(gain);
+        gain.connect(masterGain);
+        gain.connect(wet);
+        wet.connect(delayNode);
+
+        osc.start(t);
+        over.start(t);
+        osc.stop(t + 0.75);
+        over.stop(t + 0.75);
+      }
+
+      // Acordes rasgueados (sensación alegre de guitarra acústica / ukelele)
+      function playStrum(freqs, volume = 0.034, duration = 0.34) {
+        const c = ensureContext();
+        if (!c) return;
+        freqs.forEach((freq, i) => {
+          const t = c.currentTime + i * 0.015;
+          const osc = c.createOscillator();
+          const filter = c.createBiquadFilter();
+          const gain = c.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2200, t);
+          filter.frequency.exponentialRampToValueAtTime(850, t + duration);
+
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(volume, t + 0.009);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(t);
+          osc.stop(t + duration + 0.03);
+        });
+      }
+
+      // Bajo saltarín y cálido
+      function playBass(freq, duration = 0.32, volume = 0.13) {
+        const c = ensureContext();
+        if (!c) return;
+        const t = c.currentTime;
+
+        const osc = c.createOscillator();
+        const sub = c.createOscillator();
+        const filter = c.createBiquadFilter();
+        const gain = c.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq, t);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, t);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(t);
+        sub.start(t);
+        osc.stop(t + duration + 0.03);
+        sub.stop(t + duration + 0.03);
+      }
+
+      // Bombo suave para dar pulso festivo
+      function playKick(volume = 0.15) {
+        const c = ensureContext();
+        if (!c) return;
+        const t = c.currentTime;
+
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(125, t);
+        osc.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(volume, t + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      }
+
+      // Maraca / shaker ligero
+      function playShaker(accent = false) {
+        const c = ensureContext();
+        if (!c || !noiseBuffer) return;
+        const t = c.currentTime;
+
+        const src = c.createBufferSource();
+        src.buffer = noiseBuffer;
+
+        const hp = c.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(5500, t);
+
+        const gain = c.createGain();
+        const vol = accent ? 0.034 : 0.019;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vol, t + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.048);
+
+        src.connect(hp);
+        hp.connect(gain);
+        gain.connect(masterGain);
+        src.start(t, Math.random() * 0.2, 0.06);
+      }
+
+      // Palmas / pandereta suave en contratiempos
+      function playClap(volume = 0.038) {
+        const c = ensureContext();
+        if (!c || !noiseBuffer) return;
+        [0, 0.011].forEach((offset, idx) => {
+          const t = c.currentTime + offset;
+          const src = c.createBufferSource();
+          src.buffer = noiseBuffer;
+
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(idx === 0 ? 1650 : 2100, t);
+          bp.Q.value = 1.4;
+
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(idx === 0 ? volume : volume * 0.65, t + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+
+          src.connect(bp);
+          bp.connect(gain);
+          gain.connect(masterGain);
+          src.start(t, Math.random() * 0.2, 0.09);
+        });
       }
 
       // Sonido suave de papel / seda al abrir el sobre
       function playEnvelopeRustle() {
         const c = ensureContext();
-        if (!c) return;
-        const bufferSize = c.sampleRate * 0.45;
-        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+        if (!c || !noiseBuffer) return;
+        const t = c.currentTime;
 
         const noise = c.createBufferSource();
-        noise.buffer = buffer;
+        noise.buffer = noiseBuffer;
 
         const filter = c.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(600, c.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(2400, c.currentTime + 0.42);
-        filter.Q.value = 1.6;
+        filter.frequency.setValueAtTime(650, t);
+        filter.frequency.exponentialRampToValueAtTime(2600, t + 0.42);
+        filter.Q.value = 1.5;
 
         const g = c.createGain();
-        g.gain.setValueAtTime(0.0001, c.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.1);
-        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.45);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.11, t + 0.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
 
         noise.connect(filter);
         filter.connect(g);
         g.connect(masterGain);
-        noise.start();
+        noise.start(t, 0, 0.48);
       }
 
       function playOpenHarp() {
         playEnvelopeRustle();
-        const harp = [261.63, 329.63, 349.23, 440.00, 523.25, 659.25, 783.99, 1046.50];
+        // Arpegio brillante y festivo en Sol Mayor
+        const harp = [392.00, 493.88, 587.33, 659.25, 783.99, 987.77, 1174.66, 1567.98];
         harp.forEach((f, i) => {
-          playTone(f, { duration: 2.6, volume: 0.075, type: 'sine', reverb: 0.65, delayOffset: i * 0.085 });
+          playTone(f, { duration: 1.8, volume: 0.072, type: 'sine', reverb: 0.52, delayOffset: i * 0.06 });
         });
       }
 
@@ -1585,18 +1860,18 @@
         lastChimeAt = now;
         const freq = sparkleScale[Math.floor(Math.random() * sparkleScale.length)];
         playTone(freq, {
-          duration: strong ? 1.35 : 0.9,
-          volume: strong ? 0.065 : 0.032,
+          duration: strong ? 1.05 : 0.7,
+          volume: strong ? 0.06 : 0.028,
           type: 'sine',
-          reverb: 0.55
+          reverb: 0.45
         });
       }
 
       function playCelebration() {
         if (!sfxEnabled) return;
-        const fanfare = [523.25, 659.25, 783.99, 1046.50, 1174.66, 1318.51];
+        const fanfare = [587.33, 739.99, 783.99, 987.77, 1174.66, 1567.98];
         fanfare.forEach((f, i) => {
-          playTone(f, { duration: 2.0, volume: 0.068, type: 'sine', reverb: 0.7, delayOffset: i * 0.06 });
+          playTone(f, { duration: 1.45, volume: 0.066, type: 'sine', reverb: 0.55, delayOffset: i * 0.05 });
         });
       }
 
@@ -1608,25 +1883,41 @@
 
         const tick = () => {
           if (!musicPlaying) return;
-          const chord = melodyPattern[chordIndex];
-          const freq = chord[noteStep];
-          const isBass = noteStep === 0;
-          playTone(freq, {
-            duration: isBass ? 3.8 : 2.35,
-            volume: isBass ? 0.065 : 0.042,
-            type: 'sine',
-            reverb: 0.58
-          });
-          // Melodía sutil de caja musical ocasional
-          if (noteStep === 3 && Math.random() > 0.35) {
-            playTone(freq * 2, { duration: 1.8, volume: 0.022, type: 'sine', reverb: 0.7, delayOffset: 0.14 });
+          const barIdx = Math.floor(stepIndex / 8);
+          const beatStep = stepIndex % 8;
+          const bar = songBars[barIdx];
+
+          // Base rítmica alegre (bombo cálido + palmas suaves + maraca)
+          if (beatStep === 0 || beatStep === 4) playKick(beatStep === 0 ? 0.16 : 0.12);
+          if (beatStep === 2 || beatStep === 6) playClap(0.036);
+          playShaker(beatStep % 2 === 1);
+
+          // Bajo saltarín
+          if (beatStep === 0) playBass(bar.bass, 0.34, 0.13);
+          else if (beatStep === 3) playBass(bar.altBass, 0.22, 0.095);
+          else if (beatStep === 4) playBass(bar.bass, 0.3, 0.115);
+          else if (beatStep === 7) playBass(bar.altBass, 0.18, 0.08);
+
+          // Acordes rasgueados con sabor festivo
+          if (beatStep === 0) playStrum(bar.chord, 0.038, 0.36);
+          else if (beatStep === 2) playStrum(bar.chord, 0.025, 0.22);
+          else if (beatStep === 3) playStrum(bar.chord, 0.032, 0.26);
+          else if (beatStep === 4) playStrum(bar.chord, 0.028, 0.3);
+          else if (beatStep === 6) playStrum(bar.chord, 0.027, 0.22);
+
+          // Melodía principal luminosa
+          const note = bar.melody[beatStep];
+          if (note > 0) {
+            const isAccent = beatStep === 0 || beatStep === 4;
+            playMelodyNote(note, isAccent ? 0.42 : 0.28, isAccent ? 0.085 : 0.068);
+            // Campanita / glockenspiel en la segunda mitad del ciclo
+            if (barIdx >= 4 && isAccent) {
+              playBell(note, 0.034);
+            }
           }
-          noteStep++;
-          if (noteStep >= chord.length) {
-            noteStep = 0;
-            chordIndex = (chordIndex + 1) % melodyPattern.length;
-          }
-          musicTimer = setTimeout(tick, isBass ? 620 : 540);
+
+          stepIndex = (stepIndex + 1) % (songBars.length * 8);
+          musicTimer = setTimeout(tick, STEP_MS);
         };
         tick();
       }
