@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Martín &amp; Soledad — Nuestra Boda · 16.01.2027</title>
   <meta name="description" content="Con el corazón lleno de ilusión, te invitamos a celebrar el matrimonio de Martín Zavaleta y Soledad Arapa el 16 de enero de 2027 en Lurín." />
 
@@ -308,16 +308,19 @@
     ============================================================ */
     .audio-dock {
       position: fixed;
-      bottom: 18px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       right: 18px;
       z-index: 80;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 6px 8px;
+      width: max-content;
+      max-width: calc(100vw - 24px);
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.88);
+      background: rgba(255, 253, 249, 0.9);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--line);
       box-shadow: 0 10px 28px rgba(43, 36, 32, 0.14);
     }
@@ -333,6 +336,7 @@
       font-size: 0.67rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      white-space: nowrap;
       padding: 7px 12px;
       border-radius: 999px;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -379,7 +383,7 @@
       z-index: 2;
       max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 6rem;
+      padding: 2rem 1.25rem calc(6.2rem + env(safe-area-inset-bottom, 0px));
     }
 
     section {
@@ -535,20 +539,20 @@
 
     .portrait-inner {
       position: relative;
+      width: 100%;
       overflow: hidden;
       border-radius: 200px 200px 14px 14px;
       aspect-ratio: 3 / 4;
+      min-height: 360px;
       background: #EDE5D9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
 
     .portrait-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 20%;
       display: block;
       transition: transform 1.2s ease;
     }
@@ -557,8 +561,10 @@
       transform: scale(1.035);
     }
 
-    /* Respaldo elegante si todavía no suben foto.jpg */
+    /* Respaldo elegante si la foto no carga */
     .photo-fallback {
+      position: absolute;
+      inset: 0;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -1104,9 +1110,10 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .audio-dock {
-        bottom: 12px;
-        right: 50%;
-        transform: translateX(50%);
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
       }
     }
   </style>
@@ -1193,11 +1200,13 @@
             src="https://i.ibb.co/x0qNBbJ/Gemini-Generated-Image-9fd4ac9a761d9064.jpg"
             alt="Martín Zavaleta y Soledad Arapa"
             id="couplePhoto"
-            onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';"
+            referrerpolicy="no-referrer"
+            decoding="async"
+            onerror="this.dataset.err='1'"
           />
           <div class="photo-fallback" id="photoFallback">
             <strong>M &amp; S</strong>
-            <p>Sube tu foto con el nombre <b>foto.jpg</b> en la misma carpeta que este archivo <b>index.html</b> en GitHub.</p>
+            <p>Si el enlace externo no carga en esta red, sube tu imagen llamada <b>foto.jpg</b> en la misma carpeta que <b>index.html</b> en GitHub.</p>
           </div>
         </div>
       </div>
@@ -1414,6 +1423,30 @@
        Si lo dejas vacío "", abrirá WhatsApp para elegir el contacto.
     ========================================================== */
     const WHATSAPP_NUMBER = ""; // Ejemplo: "51987654321"
+
+    /* ==========================================================
+       0. RESPALDO AUTOMÁTICO DE LA FOTO
+       Intenta el enlace de ImgBB; si falla, prueba con "foto.jpg"
+       subida junto a este index.html antes de mostrar "M & S".
+    ========================================================== */
+    const couplePhoto = document.getElementById('couplePhoto');
+    const photoFallback = document.getElementById('photoFallback');
+    function tryFallbackPhoto() {
+      if (!couplePhoto) return;
+      if (!couplePhoto.dataset.triedLocal) {
+        couplePhoto.dataset.triedLocal = '1';
+        couplePhoto.src = 'foto.jpg';
+      } else {
+        couplePhoto.style.display = 'none';
+        if (photoFallback) photoFallback.style.display = 'flex';
+      }
+    }
+    if (couplePhoto) {
+      couplePhoto.addEventListener('error', tryFallbackPhoto);
+      if (couplePhoto.dataset.err === '1' || (couplePhoto.complete && couplePhoto.naturalWidth === 0)) {
+        tryFallbackPhoto();
+      }
+    }
 
     /* ==========================================================
        1. MOTOR DE AUDIO ROMÁNTICO (Web Audio API — Sin MP3 externos)
@@ -1975,7 +2008,10 @@
     /* ==========================================================
        8. BOTÓN DE LLUVIA DE AMOR / BUENOS DESEOS
     ========================================================== */
-    let wishCount = Number(localStorage.getItem('ms_wishes') || 0);
+    let wishCount = 0;
+    try {
+      wishCount = Number(localStorage.getItem('ms_wishes') || 0);
+    } catch (err) {}
     const wishText = document.getElementById('wishCountText');
     if (wishCount > 0) {
       wishText.textContent = `Has enviado ${wishCount} ${wishCount === 1 ? 'deseo' : 'deseos'} de amor ♥`;
@@ -1983,7 +2019,9 @@
 
     document.getElementById('wishBtn').addEventListener('click', (e) => {
       wishCount++;
-      localStorage.setItem('ms_wishes', String(wishCount));
+      try {
+        localStorage.setItem('ms_wishes', String(wishCount));
+      } catch (err) {}
       wishText.textContent = `¡Gracias! Has enviado ${wishCount} ${wishCount === 1 ? 'deseo' : 'deseos'} de amor ♥`;
       WeddingAudio.playCelebration();
 
